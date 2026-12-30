@@ -1,0 +1,34 @@
+---
+import { LEVELS } from '../game/engine/mines';
+
+const levels = [['mudah', 'Mudah'], ['sedang', 'Sedang'], ['sulit', 'Sulit']] as const;
+---
+
+<dialog id="setup" aria-labelledby="setup-title">
+  <form id="setup-form" method="dialog">
+    <h2 id="setup-title">Game baru</h2>
+    <fieldset class="levels">
+      <legend class="visually-hidden">Tingkat</legend>
+      {levels.map(([id, name], i) => (
+        <label>
+          <input type="radio" name="level" value={id} checked={i === 0} />
+          <span><b>{name}</b><small>{LEVELS[id].cols}×{LEVELS[id].rows} petak, {LEVELS[id].mines} ranjau</small></span>
+        </label>
+      ))}
+    </fieldset>
+    <p id="setup-warning" class="warning" hidden>Permainan yang sekarang akan hilang.</p>
+    <div class="actions">
+      <button class="button primary" type="submit">Mulai</button>
+      <button id="setup-cancel" class="button" type="button">Batal</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="result" aria-labelledby="result-title">
+  <h2 id="result-title"></h2>
+  <div id="result-text"></div>
+  <div class="actions">
+    <button id="again" class="button primary" type="button" autofocus>Main lagi</button>
+    <button id="look" class="button" type="button">Lihat papan</button>
+  </div>
+</dialog>

@@ -1,0 +1,468 @@
+:root {
+  --sky: #cdeaf5;
+  --ink: #213a1c;
+  --leaf: #2f6b2a;
+  --cream: #fffaec;
+  --cream-deep: #f3e6c6;
+  --honey: #ffc62e;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  height: 100%;
+  background: var(--sky);
+}
+
+/* Bukit di kejauhan. Diam, jadi hanya digambar sekali. */
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  color: var(--ink);
+  font-family: Grandstander, system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  background:
+    radial-gradient(70% 34% at 18% 108%, #a9d77a 99%, transparent) no-repeat,
+    radial-gradient(80% 42% at 88% 112%, #bce392 99%, transparent) no-repeat,
+    var(--sky);
+}
+
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid #17324d;
+  outline-offset: 2px;
+}
+
+.game {
+  height: 100dvh;
+  padding: max(10px, env(safe-area-inset-top)) env(safe-area-inset-right) max(12px, env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 10px;
+}
+
+.hud {
+  width: min(100% - 24px, 640px);
+  display: grid;
+  gap: 10px;
+}
+
+.top,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tools {
+  margin-left: auto;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+  color: var(--leaf);
+}
+
+h1 {
+  margin-left: 4px;
+  font-size: clamp(1.2rem, 5.2vw, 2rem);
+  line-height: 1;
+}
+
+.stats {
+  display: flex;
+  gap: 8px;
+}
+
+.stats div {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: var(--cream);
+}
+
+.stats dd {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.board {
+  position: relative;
+  justify-self: stretch;
+  touch-action: none;
+}
+
+.board:focus-visible {
+  outline: none; /* petak yang dipilih sudah ditandai di canvas */
+}
+
+#canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mode {
+  display: flex;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--cream);
+}
+
+.mode label,
+.levels label {
+  position: relative;
+  cursor: pointer;
+}
+
+.mode input,
+.levels input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.mode span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+}
+
+/* Huruf Grandstander duduk sedikit tinggi di barisnya. */
+.mode span,
+.button:not(.icon) {
+  padding-top: 4px;
+}
+
+.mode input:checked + span {
+  background: var(--leaf);
+  color: #fff;
+}
+
+.mode #mode-flag:checked + span {
+  background: var(--honey);
+  color: var(--ink);
+}
+
+.mode input:focus-visible + span,
+.levels input:focus-visible + span {
+  outline: 3px solid #17324d;
+  outline-offset: 2px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.button:hover {
+  background: #fff;
+}
+
+.button:active {
+  transform: translateY(2px);
+}
+
+.button.icon {
+  flex: none;
+  width: 44px;
+  padding: 0;
+}
+
+.button.primary {
+  background: var(--honey);
+}
+
+.button.primary:hover {
+  background: #ffd45e;
+}
+
+.button svg,
+.mode svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.toggle[aria-pressed='true'] .slash {
+  display: none;
+}
+
+.toggle[aria-pressed='false'] {
+  color: #66735c;
+}
+
+dialog {
+  width: min(100vw - 24px, 400px);
+  max-height: calc(100dvh - 24px);
+  padding: 24px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 24px;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+dialog[open] {
+  animation: pop 0.32s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+dialog::backdrop {
+  background: rgb(20 48 24 / 0.5);
+}
+
+dialog .button:not(.primary) {
+  background: var(--cream-deep);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+
+h2 {
+  font-size: 1.7rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+#result {
+  text-align: center;
+}
+
+#result p {
+  margin-top: 6px;
+}
+
+.levels {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.levels span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--cream-deep);
+}
+
+.levels b {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.levels small {
+  font-size: 0.95rem;
+}
+
+.levels input:checked + span {
+  background: var(--leaf);
+  color: #fff;
+}
+
+.warning {
+  margin-top: 16px;
+  color: #9a2f12;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+#result .actions {
+  justify-content: center;
+}
+
+.visually-hidden {
+  position: fixed;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.fps {
+  position: fixed;
+  left: 8px;
+  bottom: 2px;
+  font: 12px ui-monospace, monospace;
+  pointer-events: none;
+}
+
+/* Layar pendek dan lebar, misalnya HP mendatar: kontrol pindah ke samping papan. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .game {
+    grid-template: auto 1fr / 204px minmax(0, 1fr);
+    padding-left: max(12px, env(safe-area-inset-left));
+    gap: 8px 12px;
+  }
+  .hud {
+    width: 100%;
+    gap: 8px;
+  }
+  .board {
+    grid-area: 1 / 2 / span 2;
+    align-self: stretch;
+  }
+  .top {
+    flex-wrap: wrap;
+  }
+  .tools {
+    margin: 0;
+  }
+  .tools .button:not(.icon) {
+    padding-inline: 10px;
+  }
+  h1 {
+    flex: 1;
+    font-size: 1.2rem;
+  }
+  .stats {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stats div {
+    padding: 2px 12px;
+  }
+  .controls {
+    align-self: end;
+  }
+  .mode span {
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  dialog {
+    padding: 16px 24px;
+  }
+  .levels {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 12px;
+  }
+  #setup {
+    width: min(100vw - 24px, 600px);
+  }
+}
+
+@media (max-width: 400px) {
+  .mode span {
+    gap: 6px;
+    padding-inline: 11px;
+  }
+  .controls .button {
+    padding-inline: 10px;
+  }
+  .stats div {
+    padding: 5px 10px;
+    gap: 4px;
+  }
+  .tools .button:not(.icon) {
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 350px) {
+  .top,
+  .tools {
+    gap: 4px;
+  }
+  .button.icon {
+    width: 40px;
+  }
+  .tools .button:not(.icon) {
+    padding-inline: 8px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .stats dt {
+    font-size: 0.9rem;
+  }
+  .stats dd {
+    font-size: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] {
+    animation: none;
+  }
+}
