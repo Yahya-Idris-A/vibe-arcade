@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>AtlasQuiz — Quiz Pengetahuan Umum</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" id="brand-btn" class="brand-btn" aria-label="Beranda">
+        <span class="brand-icon" aria-hidden="true">🧭</span>
+        <span class="brand-text">
+          <span class="brand-title">AtlasQuiz</span>
+          <span id="brand-subtitle" class="brand-subtitle">Pengetahuan Umum</span>
+        </span>
+      </button>
+
+      <div class="topbar-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="lang-id-btn" class="lang-btn" data-lang="id">ID</button>
+          <button type="button" id="lang-en-btn" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle color theme">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span>
+        </button>
+
+        <a id="all-games-link" class="icon-btn all-games" href="/" aria-label="Semua game" title="Semua game">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="container" tabindex="-1"></main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

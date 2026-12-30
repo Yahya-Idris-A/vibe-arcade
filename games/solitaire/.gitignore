@@ -1,0 +1,20 @@
+# Dependency dan hasil build
+node_modules/
+dist/
+coverage/
+
+# Cache dan log
+.vite/
+*.tsbuildinfo
+*.log
+
+# Konfigurasi lokal dan rahasia
+.env
+.env.*
+!.env.example
+*.local
+
+# Editor dan sistem operasi
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,407 @@
+:root {
+  --page: #060713;
+  --panel: #10132c;
+  --line: #2b3163;
+  --text: #e8ebff;
+  --muted: #a3abda;
+  --snake: #7dff4f;
+  --wall: #a45cff;
+  --slow: #6cb8ff;
+  --double: #ff6bd3;
+  --hud: 68px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(90vmax 70vmax at 50% 45%, #141a45, var(--page) 75%) var(--page);
+  color: var(--text);
+  font-family: 'Tilt Neon', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.playing {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+  font-weight: 400;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--snake);
+  outline-offset: 3px;
+}
+
+.game {
+  --size: min(100vw - 16px, 100dvh - var(--hud) - 24px, 860px);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+}
+
+.board {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+}
+
+/* HUD */
+.hud {
+  width: var(--size);
+  height: var(--hud);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 4px;
+}
+
+.hud.idle {
+  visibility: hidden;
+}
+
+.stats {
+  display: flex;
+  gap: clamp(14px, 4vw, 28px);
+}
+
+.stat dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stat dd {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-score {
+  min-width: 3.6rem;
+}
+
+.stat-score dd {
+  color: var(--snake);
+  transform-origin: left center;
+}
+
+.effects {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.effect {
+  position: relative;
+  padding: 2px 2px 7px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.effect.active {
+  opacity: 1;
+}
+
+.effect::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(var(--left, 0));
+  transform-origin: left;
+}
+
+.effect-slow {
+  color: var(--slow);
+}
+
+.effect-double {
+  color: var(--double);
+}
+
+.icon-button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.icon-button svg {
+  width: 22px;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+/* Layar di atas papan */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+  background: rgb(6 7 19 / 0.78);
+  border-radius: 14px;
+}
+
+.menu {
+  position: fixed;
+  border-radius: 0;
+  gap: clamp(14px, 3dvh, 28px);
+  overflow-y: auto;
+  background: rgb(6 7 19 / 0.66);
+}
+
+h1 {
+  font-size: clamp(3.2rem, 13vw, 6rem);
+  line-height: 1;
+  color: #f3ffe9;
+  text-shadow: 0 0 6px var(--snake), 0 0 22px #4be01c, 0 0 60px #1f9d3a;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 7vw, 2.8rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: min(100%, 640px);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  text-align: left;
+  background: rgb(16 19 44 / 0.94);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: var(--snake);
+  background: #171c40;
+}
+
+.card svg {
+  flex: none;
+  width: 68px;
+  fill: none;
+}
+
+.card strong {
+  display: block;
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.card-text span {
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.card .wall {
+  stroke: var(--wall);
+  stroke-width: 4;
+}
+
+.card .block {
+  fill: var(--wall);
+}
+
+.card .open {
+  stroke: #5f8fb0;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+
+.card .snake {
+  stroke: var(--snake);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.hint-touch {
+  display: none;
+}
+
+.all-games {
+  padding: 10px 14px;
+  color: var(--text);
+  text-underline-offset: 4px;
+}
+
+.all-games:hover {
+  color: var(--snake);
+}
+
+@media (pointer: coarse) {
+  .hint-keys {
+    display: none;
+  }
+  .hint-touch {
+    display: block;
+  }
+}
+
+.final {
+  font-size: 1.4rem;
+}
+
+.final span {
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--snake);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.button {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  font-size: 1.1rem;
+}
+
+.button:hover {
+  border-color: var(--muted);
+}
+
+.button.primary {
+  background: var(--snake);
+  border-color: var(--snake);
+  color: #0b1a06;
+}
+
+.button.primary:hover {
+  background: #a4ff83;
+}
+
+.fps {
+  position: fixed;
+  left: 8px;
+  bottom: 6px;
+  font: 12px ui-monospace, monospace;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+@media (max-width: 560px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 10px 14px;
+  }
+  .effects {
+    flex-direction: column;
+    gap: 0;
+  }
+  .effect {
+    font-size: 0.78rem;
+    padding-bottom: 5px;
+  }
+  .hud {
+    gap: 10px;
+  }
+}
+
+/* HP dalam posisi mendatar: HUD pindah ke samping papan. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .game {
+    --size: min(100dvh - 12px, 100vw - 220px);
+    flex-direction: row-reverse;
+    gap: 16px;
+  }
+  .hud {
+    width: 110px;
+    height: var(--size);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .stats {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .effects {
+    margin: 0;
+    flex-direction: column;
+  }
+  .icon-button {
+    margin-top: auto;
+  }
+  .menu h1 {
+    font-size: 2.6rem;
+  }
+}

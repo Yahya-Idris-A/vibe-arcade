@@ -1,0 +1,44 @@
+---
+import { DIFFICULTIES } from '../game/engine/difficulty';
+
+/** Rintangan pada gambar mini: [x, y, lebar, tinggi]. */
+const BLOCKS: Record<string, number[][]> = {
+  mudah: [],
+  sedang: [],
+  sulit: [[12, 14, 12, 4], [38, 40, 4, 10]],
+  ekstrem: [[12, 12, 12, 4], [38, 42, 4, 10], [42, 12, 8, 8], [12, 42, 12, 4]],
+};
+---
+
+<section id="menu" class="overlay menu" aria-labelledby="menu-title">
+  <h1 id="menu-title">Ular Neon</h1>
+  <div class="cards">
+    {
+      DIFFICULTIES.map((d, i) => (
+        <button type="button" class="card" data-difficulty={d.id} data-autofocus={i === 0 ? '' : undefined}>
+          <svg viewBox="0 0 60 60" aria-hidden="true">
+            {d.border ? (
+              <>
+                <rect class="wall" x="4" y="4" width="52" height="52" rx="4" />
+                {BLOCKS[d.id]!.map(([x, y, w, h]) => <rect class="block" x={x} y={y} width={w} height={h} rx="1" />)}
+                <path class="snake" d="M16 34V28H34" />
+              </>
+            ) : (
+              <>
+                <rect class="open" x="4" y="4" width="52" height="52" />
+                <path class="snake" d="M44 30H60M0 30H16" />
+              </>
+            )}
+          </svg>
+          <span class="card-text">
+            <strong>{d.name}</strong>
+            <span>{d.description}</span>
+          </span>
+        </button>
+      ))
+    }
+  </div>
+  <p class="hint hint-keys">Panah atau WASD untuk berbelok, Spasi untuk jeda.</p>
+  <p class="hint hint-touch">Geser layar untuk berbelok.</p>
+  <a class="all-games" href="/">Semua game</a>
+</section>

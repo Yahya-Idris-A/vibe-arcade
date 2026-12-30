@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sudoku Web</title>
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem('color-scheme') ?? 'light dark';
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <h1>Sudoku</h1>
+          <span class="subtitle">Pilih tingkat kesulitan &amp; catat kandidat angka</span>
+        </div>
+
+        <div class="header-actions">
+          <div class="difficulty-tabs" role="group" aria-label="Tingkat kesulitan">
+            <button type="button" class="diff-btn" data-difficulty="easy">Mudah</button>
+            <button type="button" class="diff-btn" data-difficulty="medium">Sedang</button>
+            <button type="button" class="diff-btn" data-difficulty="hard">Sulit</button>
+            <button type="button" class="diff-btn" data-difficulty="expert">Ahli</button>
+          </div>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            class="icon-btn"
+            aria-label="Ganti tema warna"
+            title="Ganti tema terang/gelap"
+          >
+            <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+            <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+            <span class="visually-hidden">Ganti tema warna</span>
+          </button>
+
+          <a class="icon-btn all-games" href="/" aria-label="Semua game" title="Semua game">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+          </a>
+        </div>
+      </header>
+
+      <section class="status-bar" aria-label="Status permainan">
+        <div class="stat-pill">
+          <span class="stat-label">Kesulitan</span>
+          <strong id="stat-difficulty">Mudah</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Kesalahan</span>
+          <strong id="stat-mistakes">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Waktu</span>
+          <strong id="stat-timer">00:00</strong>
+        </div>
+        <button
+          type="button"
+          id="pause-btn"
+          class="secondary-btn"
+          aria-label="Jeda permainan"
+        >
+          Jeda
+        </button>
+      </section>
+
+      <main class="game-layout">
+        <div class="board-wrapper">
+          <div
+            id="sudoku-board"
+            class="sudoku-board"
+            role="grid"
+            aria-label="Papan Sudoku 9 kali 9"
+          ></div>
+        </div>
+
+        <aside class="controls-panel" aria-label="Kontrol permainan">
+          <div class="action-grid">
+            <button
+              type="button"
+              id="notes-toggle-btn"
+              class="action-btn notes-btn"
+              aria-pressed="false"
+            >
+              <span class="action-icon" aria-hidden="true">✏️</span>
+              <span class="action-text">Catatan</span>
+              <span id="notes-badge" class="notes-badge">OFF</span>
+            </button>
+
+            <button type="button" id="undo-btn" class="action-btn">
+              <span class="action-icon" aria-hidden="true">↩️</span>
+              <span class="action-text">Undo</span>
+            </button>
+
+            <button type="button" id="erase-btn" class="action-btn">
+              <span class="action-icon" aria-hidden="true">⌫</span>
+              <span class="action-text">Hapus</span>
+            </button>
+
+            <button type="button" id="hint-btn" class="action-btn">
+              <span class="action-icon" aria-hidden="true">💡</span>
+              <span class="action-text">Petunjuk</span>
+            </button>
+          </div>
+
+          <div class="numpad" role="group" aria-label="Tombol angka 1 sampai 9">
+            <button type="button" class="num-btn" data-num="1">
+              <span class="num-val">1</span>
+              <span class="num-rem" data-rem="1">9</span>
+            </button>
+            <button type="button" class="num-btn" data-num="2">
+              <span class="num-val">2</span>
+              <span class="num-rem" data-rem="2">9</span>
+            </button>
+            <button type="button" class="num-btn" data-num="3">
+              <span class="num-val">3</span>
+              <span class="num-rem" data-rem="3">9</span>
+            </button>
+            <button type="button" class="num-btn" data-num="4">
+              <span class="num-val">4</span>
+              <span class="num-rem" data-rem="4">9</span>
+            </button>
+            <button type="button" class="num-btn" data-num="5">
+              <span class="num-val">5</span>
+              <span class="num-rem" data-rem="5">9</span>
+            </button>
+            <button type="button" class="num-btn" data-num="6">
+              <span class="num-val">6</span>
+              <span class="num-rem" data-rem="6">9</span>
+            </button>
+            <button type="button" class="num-btn" data-num="7">
+              <span class="num-val">7</span>
+              <span class="num-rem" data-rem="7">9</span>
+            </button>
+            <button type="button" class="num-btn" data-num="8">
+              <span class="num-val">8</span>
+              <span class="num-rem" data-rem="8">9</span>
+            </button>
+            <button type="button" class="num-btn" data-num="9">
+              <span class="num-val">9</span>
+              <span class="num-rem" data-rem="9">9</span>
+            </button>
+          </div>
+
+          <button type="button" id="new-game-btn" class="primary-btn full-width">
+            Game Baru
+          </button>
+
+          <p class="shortcut-hint">
+            Pintasan: <kbd>1–9</kbd> isi angka • <kbd>N</kbd> / <kbd>Spasi</kbd> mode catatan •
+            <kbd>Del</kbd> hapus • <kbd>Ctrl+Z</kbd> undo
+          </p>
+        </aside>
+      </main>
+    </div>
+
+    <!-- Modal Konfirmasi Game Baru / Ganti Kesulitan -->
+    <dialog id="confirm-dialog" closedby="any" aria-labelledby="confirm-title">
+      <div class="dialog-body">
+        <h1 id="confirm-title">Mulai Game Baru?</h1>
+        <p id="confirm-message">
+          Progres permainan saat ini akan digantikan dengan papan baru.
+        </p>
+        <form method="dialog" class="dialog-actions">
+          <button type="submit" value="cancel" class="secondary-btn" autofocus>
+            Batal
+          </button>
+          <button type="submit" value="confirm" class="primary-btn">
+            Mulai Baru
+          </button>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Modal Pause -->
+    <dialog id="pause-dialog" closedby="closerequest" aria-labelledby="pause-title">
+      <div class="dialog-body">
+        <h1 id="pause-title">Permainan Dijeda</h1>
+        <p>Waktu dihentikan sementara dan papan disembunyikan.</p>
+        <form method="dialog" class="dialog-actions">
+          <button type="submit" value="resume" class="primary-btn" autofocus>
+            Lanjutkan
+          </button>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Modal Kemenangan -->
+    <dialog id="victory-dialog" closedby="any" aria-labelledby="victory-title">
+      <div class="dialog-body">
+        <h1 id="victory-title">Selamat! Sudoku Selesai</h1>
+        <div class="victory-stats">
+          <div>
+            <span>Kesulitan</span>
+            <strong id="victory-difficulty">Mudah</strong>
+          </div>
+          <div>
+            <span>Waktu</span>
+            <strong id="victory-time">00:00</strong>
+          </div>
+          <div>
+            <span>Kesalahan</span>
+            <strong id="victory-mistakes">0</strong>
+          </div>
+        </div>
+        <form method="dialog" class="dialog-actions">
+          <button type="submit" value="close" class="secondary-btn">Tutup</button>
+          <button type="submit" value="new-game" class="primary-btn" autofocus>
+            Main Lagi
+          </button>
+        </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

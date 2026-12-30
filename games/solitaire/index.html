@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-theme="emerald">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1a13" />
+    <title>Spider Solitaire</title>
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/board.css" />
+    <link rel="stylesheet" href="/src/styles/dialogs.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="hud-bar">
+        <div class="hud-left">
+          <a class="btn btn-ghost all-games" href="/" title="All games" aria-label="All games">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+            <span class="btn-label">All games</span>
+          </a>
+          <div class="brand">
+            <svg class="brand-suit" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M50 5C54 22 94 40 94 63C94 76 84 83 74 83C65 83 58 78 54 71C55 82 59 89 66 95L34 95C41 89 45 82 46 71C42 78 35 83 26 83C16 83 6 76 6 63C6 40 46 22 50 5Z" />
+            </svg>
+            <span class="brand-name">Spider Solitaire</span>
+          </div>
+          <span id="mode-badge" class="mode-badge">1 Suit · Winnable · Medium</span>
+        </div>
+
+        <div class="hud-stats" aria-label="Game status">
+          <div class="stat-pill">
+            <span class="stat-label">Score</span>
+            <span id="hud-score" class="stat-value">500</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Moves</span>
+            <span id="hud-moves" class="stat-value">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Time</span>
+            <span id="hud-time" class="stat-value">00:00</span>
+          </div>
+        </div>
+
+        <nav class="hud-actions" aria-label="Game controls">
+          <button type="button" id="btn-new-game" class="btn btn-primary" title="New Game (N)" aria-label="New Game">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span class="btn-label">New Game</span>
+          </button>
+          <button type="button" id="btn-undo" class="btn" title="Undo (Ctrl+Z / U)" disabled aria-label="Undo">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6"/></svg>
+            <span class="btn-label">Undo</span>
+          </button>
+          <button type="button" id="btn-hint" class="btn" title="Hint (H)" aria-label="Hint">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg>
+            <span class="btn-label">Hint</span>
+          </button>
+          <button type="button" id="btn-restart" class="btn btn-ghost" title="Restart Current Deal" aria-label="Restart">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>
+            <span class="btn-label">Restart</span>
+          </button>
+          <button type="button" id="btn-stats" class="btn btn-ghost" title="Statistics" aria-label="Stats">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>
+            <span class="btn-label">Stats</span>
+          </button>
+          <button type="button" id="btn-theme" class="btn btn-ghost" title="Switch Table Theme" aria-label="Theme">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.4 0 2-.9 2-1.8 0-1.3-1-1.6-1-2.7 0-.9.7-1.5 1.7-1.5H17a4 4 0 0 0 4-4c0-4.5-4-8-9-8Z"/><path d="M7.5 11.5v0M10.5 7.5v0M15.5 7.8v0"/></svg>
+            <span class="btn-label">Theme</span>
+          </button>
+          <button type="button" id="btn-sound" class="btn btn-ghost" aria-pressed="false" title="Toggle Sound" aria-label="Sound On">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="icon-waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="icon-mute" d="m16 9.5 5 5M21 9.5l-5 5"/></svg>
+            <span class="btn-label">Sound On</span>
+          </button>
+          <button type="button" id="btn-help" class="btn btn-ghost btn-icon-only" title="How to Play" aria-label="Help">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.6 2.5c-1 .7-1.6 1.2-1.6 2.5"/><path d="M12 18v0"/></svg>
+            <span class="btn-label">Help</span>
+          </button>
+        </nav>
+      </header>
+
+      <main id="board" class="board" aria-label="Spider Solitaire table">
+        <div class="top-row">
+          <div class="stock-area">
+            <button
+              type="button"
+              id="stock-slot"
+              class="slot stock-slot"
+              aria-label="Deal 10 cards from stock"
+              title="Deal 10 cards (D / Space)"
+            >
+              <span class="slot-empty-icon" aria-hidden="true">↺</span>
+            </button>
+            <span id="stock-count-badge" class="stock-badge">5</span>
+          </div>
+
+          <div id="foundation-row" class="foundation-row" aria-label="Completed sets">
+            <div class="slot foundation-slot" data-foundation="0" aria-label="Foundation 1">K</div>
+            <div class="slot foundation-slot" data-foundation="1" aria-label="Foundation 2">K</div>
+            <div class="slot foundation-slot" data-foundation="2" aria-label="Foundation 3">K</div>
+            <div class="slot foundation-slot" data-foundation="3" aria-label="Foundation 4">K</div>
+            <div class="slot foundation-slot" data-foundation="4" aria-label="Foundation 5">K</div>
+            <div class="slot foundation-slot" data-foundation="5" aria-label="Foundation 6">K</div>
+            <div class="slot foundation-slot" data-foundation="6" aria-label="Foundation 7">K</div>
+            <div class="slot foundation-slot" data-foundation="7" aria-label="Foundation 8">K</div>
+          </div>
+        </div>
+
+        <div id="tableau-row" class="tableau-row" aria-label="Tableau columns">
+          <div class="tableau-col-slot" data-col="0"></div>
+          <div class="tableau-col-slot" data-col="1"></div>
+          <div class="tableau-col-slot" data-col="2"></div>
+          <div class="tableau-col-slot" data-col="3"></div>
+          <div class="tableau-col-slot" data-col="4"></div>
+          <div class="tableau-col-slot" data-col="5"></div>
+          <div class="tableau-col-slot" data-col="6"></div>
+          <div class="tableau-col-slot" data-col="7"></div>
+          <div class="tableau-col-slot" data-col="8"></div>
+          <div class="tableau-col-slot" data-col="9"></div>
+        </div>
+
+        <canvas id="card-layer" class="card-layer" aria-hidden="true"></canvas>
+
+        <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+      </main>
+    </div>
+
+    <div id="victory-overlay" class="victory-overlay" hidden>
+      <canvas id="victory-canvas" class="victory-canvas"></canvas>
+      <button type="button" id="btn-stop-cascade" class="btn btn-stop-cascade">
+        Stop Animation
+      </button>
+    </div>
+
+    <!-- New Game Dialog -->
+    <dialog id="new-game-dialog" aria-labelledby="new-game-title" closedby="any">
+      <h1 id="new-game-title" class="dialog-title">New Game</h1>
+      <form id="new-game-form" class="dialog-form" method="dialog">
+        <fieldset class="option-group">
+          <legend>Suits</legend>
+          <div class="segmented-grid cols-3">
+            <label class="seg-option">
+              <input type="radio" name="suitMode" value="1" checked />
+              <span>1 Suit (♠)</span>
+              <small>Classic</small>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="suitMode" value="2" />
+              <span>2 Suits (♠♥)</span>
+              <small>Intermediate</small>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="suitMode" value="4" />
+              <span>4 Suits (♠♥♣♦)</span>
+              <small>Master</small>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="option-group">
+          <legend>Shuffle Mode</legend>
+          <div class="segmented-grid cols-2">
+            <label class="seg-option">
+              <input type="radio" name="dealMode" value="winnable" checked />
+              <span>Winnable Only</span>
+              <small>Guaranteed solvable</small>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="dealMode" value="random" />
+              <span>Random Shuffle</span>
+              <small>Pure chance</small>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset id="difficulty-fieldset" class="option-group">
+          <legend>Difficulty (Winnable Mode)</legend>
+          <div class="segmented-grid cols-3">
+            <label class="seg-option">
+              <input type="radio" name="difficulty" value="easy" />
+              <span>Easy</span>
+              <small>More runs</small>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="difficulty" value="medium" checked />
+              <span>Medium</span>
+              <small>Balanced</small>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="difficulty" value="hard" />
+              <span>Hard</span>
+              <small>Deeply mixed</small>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="seed-row">
+          <label for="seed-input">Deal Seed (optional)</label>
+          <input
+            id="seed-input"
+            name="seed"
+            type="number"
+            min="1"
+            max="999999999"
+            placeholder="Random seed"
+          />
+        </div>
+
+        <div class="dialog-actions">
+          <button type="submit" value="cancel" class="btn btn-ghost">Cancel</button>
+          <button type="submit" value="start" class="btn btn-primary" autofocus>Deal Cards</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Statistics Dialog -->
+    <dialog id="stats-dialog" aria-labelledby="stats-title" closedby="any">
+      <h1 id="stats-title" class="dialog-title">Statistics</h1>
+      <div id="stats-body" class="stats-body"></div>
+      <form method="dialog" class="dialog-actions">
+        <button type="button" id="btn-reset-stats" class="btn btn-ghost">Reset Stats</button>
+        <button type="submit" value="close" class="btn btn-primary" autofocus>Close</button>
+      </form>
+    </dialog>
+
+    <!-- Help Dialog -->
+    <dialog id="help-dialog" aria-labelledby="help-title" closedby="any">
+      <h1 id="help-title" class="dialog-title">How to Play Spider Solitaire</h1>
+      <div class="help-content">
+        <p><strong>Goal:</strong> Build 8 complete descending sequences from <strong>King down to Ace</strong> in the <strong>same suit</strong>. Completed sets fly automatically to the foundation.</p>
+        <ul>
+          <li><strong>Building:</strong> You can place any card on top of a card that is 1 rank higher (e.g. 6 on 7), regardless of suit.</li>
+          <li><strong>Moving Stacks:</strong> Only sequences of the <strong>same suit</strong> in descending order can be dragged or clicked together.</li>
+          <li><strong>Stock Deal:</strong> Click the Stock pile (or press <code>Space</code>/<code>D</code>) to deal 10 new cards—one to each column. All 10 columns must be non-empty before dealing.</li>
+          <li><strong>Winnable Only:</strong> Every deal in Winnable mode is mathematically constructed from a solved state so a winning path is guaranteed.</li>
+        </ul>
+        <p class="shortcuts-note">
+          Shortcuts: <kbd>N</kbd> New Game · <kbd>U</kbd> / <kbd>Ctrl+Z</kbd> Undo · <kbd>H</kbd> Hint · <kbd>Space</kbd> Deal
+        </p>
+      </div>
+      <form method="dialog" class="dialog-actions">
+        <button type="submit" value="close" class="btn btn-primary" autofocus>Got It</button>
+      </form>
+    </dialog>
+
+    <!-- Victory Dialog -->
+    <dialog id="victory-dialog" aria-labelledby="victory-title" closedby="any">
+      <h1 id="victory-title" class="dialog-title">You Won!</h1>
+      <div id="victory-summary" class="victory-summary"></div>
+      <form method="dialog" class="dialog-actions">
+        <button type="submit" value="close" class="btn btn-ghost">View Board</button>
+        <button type="submit" value="new" class="btn btn-primary" autofocus>Play Again</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

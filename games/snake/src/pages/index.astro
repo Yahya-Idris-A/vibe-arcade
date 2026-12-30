@@ -1,0 +1,24 @@
+---
+import DifficultyMenu from '../components/DifficultyMenu.astro';
+import GameCanvas from '../components/GameCanvas.astro';
+import GameOverOverlay from '../components/GameOverOverlay.astro';
+import Hud from '../components/Hud.astro';
+import PauseOverlay from '../components/PauseOverlay.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Ular Neon" description="Game ular klasik bergaya neon dengan empat tingkat kesulitan.">
+  <main class="game">
+    <Hud />
+    <div class="stage">
+      <GameCanvas />
+      <PauseOverlay />
+      <GameOverOverlay />
+    </div>
+    <DifficultyMenu />
+  </main>
+</Layout>
+
+<script>
+  import '../game/main';
+</script>

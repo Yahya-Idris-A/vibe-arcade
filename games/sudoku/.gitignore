@@ -1,0 +1,25 @@
+# Dependensi
+node_modules/
+
+# Hasil build dan cache
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Environment lokal
+.env
+.env.*
+!.env.example
+*.local
+
+# Log
+*.log
+
+# Editor dan sistem operasi
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

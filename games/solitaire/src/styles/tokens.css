@@ -1,0 +1,91 @@
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* One card width drives the whole table: slots, gaps and the canvas cards all follow it */
+  --board-pad: clamp(6px, 1.4vw, 24px);
+  --col-gap: clamp(3px, 0.9vw, 14px);
+  --card-w: clamp(24px, min((100vw - 2 * var(--board-pad) - 9 * var(--col-gap)) / 10, 15dvh), 124px);
+  --card-radius: calc(var(--card-w) * 0.085);
+
+  --text-primary: #f6f4ee;
+  --text-muted: rgb(246 244 238 / 0.68);
+  --accent: #f0c75e;
+  --accent-strong: #ffd978;
+  --on-accent: #241a05;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.2);
+  --control: rgb(255 255 255 / 0.07);
+  --control-hover: rgb(255 255 255 / 0.14);
+}
+
+html[data-theme='emerald'] {
+  --felt-center: #1f7a52;
+  --felt-mid: #115238;
+  --felt-edge: #06281a;
+  --hud-bg: #0a2218;
+  --panel-bg: #0f2c20;
+  --card-back-a: #24599c;
+  --card-back-b: #13305c;
+  --card-back-line: #bcd3f2;
+}
+
+html[data-theme='navy'] {
+  --felt-center: #28548c;
+  --felt-mid: #163662;
+  --felt-edge: #081a35;
+  --hud-bg: #0a1a32;
+  --panel-bg: #10233f;
+  --card-back-a: #a3344a;
+  --card-back-b: #5f1527;
+  --card-back-line: #f3c9cf;
+}
+
+html[data-theme='burgundy'] {
+  --felt-center: #84293e;
+  --felt-mid: #591828;
+  --felt-edge: #2a0911;
+  --hud-bg: #260a11;
+  --panel-bg: #34111a;
+  --card-back-a: #23705a;
+  --card-back-b: #0e3d30;
+  --card-back-line: #bfe3d5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* Felt: woven grain over a lamp-lit table. Static, so it is painted once. */
+body {
+  background-color: var(--felt-edge);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 .5 0 0 -.36'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(
+      ellipse 85% 90% at 50% 34%,
+      var(--felt-center) 0%,
+      var(--felt-mid) 52%,
+      var(--felt-edge) 100%
+    );
+}

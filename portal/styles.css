@@ -1,0 +1,88 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#eef1f0, #131817);
+  --text: light-dark(#17211f, #edf2f0);
+  --muted: light-dark(#53615d, #a5b2ae);
+  --line: light-dark(#c9d1ce, #34403c);
+  --accent: light-dark(#08705a, #5fd6b5);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 64px) 20px 64px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 36px 28px;
+  margin: clamp(24px, 4vw, 40px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.games a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 12px;
+}
+
+.games a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.games img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 0.15s;
+}
+
+.games a:hover img {
+  border-color: var(--accent);
+}
+
+h2 {
+  margin-top: 14px;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.games a:hover h2 {
+  color: var(--accent);
+}
+
+.games p {
+  color: var(--muted);
+}

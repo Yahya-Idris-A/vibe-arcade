@@ -1,0 +1,14 @@
+{
+  "name": "games",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "python3 -m http.server 8000 -d dist",
+    "test": "node scripts/test.mjs"
+  }
+}
