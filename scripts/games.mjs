@@ -13,6 +13,7 @@ export const root = join(import.meta.dirname, '..');
 export const games = [
   { name: 'snake', build: ['npm', 'run', 'build'], test: ['npm', 'test'] },
   { name: '2048', build: ['npm', 'run', 'build'], test: ['npm', 'test'] },
+  { name: 'memory', build: ['npm', 'run', 'build'], test: ['npm', 'test'] },
   {
     name: 'solitaire',
     build: ['npm', 'run', 'build', '--', '--base=/solitaire/'],

@@ -1,0 +1,60 @@
+---
+import { PAIRS } from '../game/engine/game';
+import { SHEET_COLS, THEMES, THEME_IDS } from '../game/themes';
+
+const levels = [['mudah', 'Mudah'], ['sedang', 'Sedang'], ['sulit', 'Sulit']] as const;
+/** Tiga gambar pertama menjadi contoh di pilihan tema. */
+const samples = [0, 1, 2];
+const sheet = (theme: string) => `${import.meta.env.BASE_URL}icons/${theme}.svg`;
+---
+
+<dialog id="setup" aria-labelledby="setup-title">
+  <form id="setup-form" method="dialog">
+    <h2 id="setup-title">Game baru</h2>
+    <fieldset>
+      <legend>Pemain</legend>
+      <div class="options two">
+        <label><input type="radio" name="mode" value="solo" checked /><span>Sendiri</span></label>
+        <label><input type="radio" name="mode" value="duo" /><span>2 pemain</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Tingkat</legend>
+      <div class="options three">
+        {levels.map(([id, name], i) => (
+          <label><input type="radio" name="level" value={id} checked={i === 0} /><span>{name}<small>{PAIRS[id] * 2} kartu</small></span></label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Gambar kartu</legend>
+      <div class="options two">
+        {THEME_IDS.map((id, i) => (
+          <label>
+            <input type="radio" name="theme" value={id} checked={i === 0} />
+            <span>
+              {THEMES[id].name}
+              <span class="samples" aria-hidden="true">
+                {samples.map((n) => <i style={`background-image:url(${sheet(id)});background-position:${(n / (SHEET_COLS - 1)) * 100}% 0`} />)}
+              </span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <p id="setup-warning" class="warning" hidden>Permainan yang sekarang akan hilang.</p>
+    <div class="actions">
+      <button class="button primary" type="submit">Mulai</button>
+      <button id="setup-cancel" class="button" type="button">Batal</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="result" aria-labelledby="result-title">
+  <h2 id="result-title"></h2>
+  <div id="result-text"></div>
+  <div class="actions">
+    <button id="again" class="button primary" type="button" autofocus>Main lagi</button>
+    <button id="change" class="button" type="button">Ganti pilihan</button>
+  </div>
+</dialog>

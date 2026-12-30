@@ -6,6 +6,7 @@ Satu website berisi beberapa game browser. Halaman depannya untuk memilih game, 
 |---|---|---|---|
 | Ular Neon | `/snake/` | `games/snake` | Astro, TypeScript |
 | 2048 | `/2048/` | `games/2048` | Astro, TypeScript |
+| Memori Sulap | `/memory/` | `games/memory` | Astro, TypeScript |
 | Spider Solitaire | `/solitaire/` | `games/solitaire` | Vite, TypeScript |
 | Sudoku | `/sudoku/` | `games/sudoku` | Vite, TypeScript |
 | AtlasQuiz | `/quiz/` | `games/quiz` | HTML, CSS, JavaScript |

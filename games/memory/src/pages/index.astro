@@ -1,0 +1,20 @@
+---
+import Dialogs from '../components/Dialogs.astro';
+import Hud from '../components/Hud.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Memori Sulap" description="Cari pasangan kartu di panggung sulap, sendiri atau berdua, dengan empat tema gambar.">
+  <div class="beams" aria-hidden="true"><i></i><i></i></div>
+  <canvas id="canvas" aria-hidden="true"></canvas>
+  <main class="game">
+    <Hud />
+    <div id="stage" class="stage"><div id="cards" class="cards" role="group" aria-label="Kartu"></div></div>
+  </main>
+  <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+  <Dialogs />
+</Layout>
+
+<script>
+  import '../game/main';
+</script>

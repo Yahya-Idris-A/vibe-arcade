@@ -1,0 +1,21 @@
+{
+  "name": "magic-memory",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource/alegreya-sans": "^5.2.0",
+    "@fontsource/limelight": "^5.2.0",
+    "@iconify-json/fluent-emoji-flat": "^1.2.6",
+    "astro": "^7.5.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
