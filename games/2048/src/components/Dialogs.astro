@@ -1,0 +1,26 @@
+<dialog id="win" aria-labelledby="win-title">
+  <h2 id="win-title">2048 tercapai!</h2>
+  <p>Skormu <strong data-score></strong>. Masih bisa lanjut sampai 131072.</p>
+  <div class="actions">
+    <button class="button primary" type="button" data-action="continue" autofocus>Lanjut main</button>
+    <button class="button" type="button" data-action="restart">Game baru</button>
+  </div>
+</dialog>
+
+<dialog id="lose" aria-labelledby="lose-title">
+  <h2 id="lose-title">Papannya penuh</h2>
+  <p>Skormu <strong data-score></strong>, ubin terbesar <strong data-tile></strong>.</p>
+  <div class="actions">
+    <button class="button primary" type="button" data-action="restart" autofocus>Main lagi</button>
+    <button class="button" type="button" data-action="undo">Undo satu langkah</button>
+  </div>
+</dialog>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Mulai game baru?</h2>
+  <p>Permainan yang sekarang akan hilang. Skor terbaikmu tetap tersimpan.</p>
+  <div class="actions">
+    <button class="button primary" type="button" data-action="restart">Game baru</button>
+    <button class="button" type="button" data-action="close" autofocus>Batal</button>
+  </div>
+</dialog>

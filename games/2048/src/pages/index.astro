@@ -1,0 +1,20 @@
+---
+import Dialogs from '../components/Dialogs.astro';
+import Hud from '../components/Hud.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="2048" description="2048 klasik dengan ubin jelly yang memantul, undo, dan efek suara.">
+  <canvas id="canvas" role="img" aria-label="Papan 2048"></canvas>
+  <main class="game">
+    <Hud />
+    <div id="stage" class="stage"></div>
+    <p class="hint"><span class="keys">Panah atau WASD untuk menggeser.</span><span class="touch">Geser layar untuk bermain.</span></p>
+  </main>
+  <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+  <Dialogs />
+</Layout>
+
+<script>
+  import '../game/main';
+</script>
